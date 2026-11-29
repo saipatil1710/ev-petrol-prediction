@@ -1,0 +1,201 @@
+{
+  "features": [
+    "fuel_price_usd_per_liter",
+    "electricity_price_usd_per_kwh",
+    "charging_stations",
+    "ev_subsidy_usd",
+    "gdp_per_capita",
+    "urban_population_percent",
+    "emission_regulation_score"
+  ],
+  "target": "is_ev_dominant",
+  "sklearn_version": "1.9.1",
+  "training_years": "2010-2022 (temporal split)",
+  "input_ranges": {
+    "fuel_price_usd_per_liter": {
+      "min": 0.4829,
+      "max": 2.153,
+      "median": 1.303
+    },
+    "electricity_price_usd_per_kwh": {
+      "min": 0.06699,
+      "max": 0.37904,
+      "median": 0.147
+    },
+    "charging_stations": {
+      "min": 0.0,
+      "max": 1869115.0,
+      "median": 2044.0
+    },
+    "ev_subsidy_usd": {
+      "min": 0.0,
+      "max": 8952.0,
+      "median": 2732.0
+    },
+    "gdp_per_capita": {
+      "min": 1359.0,
+      "max": 103437.0,
+      "median": 37440.0
+    },
+    "urban_population_percent": {
+      "min": 30.9,
+      "max": 98.5,
+      "median": 79.7
+    },
+    "emission_regulation_score": {
+      "min": 19.484,
+      "max": 95.602,
+      "median": 56.4
+    }
+  },
+  "dataset": {
+    "rows": 1200,
+    "positives": 22,
+    "share_ev_dominant": 0.018333333333333333,
+    "share_non_dominant": 0.9816666666666667,
+    "countries": 25,
+    "regions": 5,
+    "segments": 3,
+    "years": [
+      2010,
+      2025
+    ]
+  },
+  "deployed_temporal_split": {
+    "description": "Notebook 2: temporal split, train years <= 2022, test years 2023-2025",
+    "train_rows": 975,
+    "test_rows": 225,
+    "train_positives": 9,
+    "test_positives": 13,
+    "logistic_regression": {
+      "accuracy": 0.96,
+      "precision_class1": 0.6111111111111112,
+      "recall_class1": 0.8461538461538461,
+      "f1_class1": 0.7096774193548387,
+      "precision_class0": 0.9903381642512077,
+      "recall_class0": 0.9669811320754716,
+      "f1_class0": 0.9785202863961814,
+      "f1_macro": 0.84409885287551,
+      "roc_auc_from_labels": 0.9065674891146589,
+      "roc_auc_from_probabilities": 0.91255442670537,
+      "confusion_matrix": [
+        [
+          205,
+          7
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "support_class0": 212,
+      "support_class1": 13
+    },
+    "random_forest": {
+      "accuracy": 0.9333333333333333,
+      "precision_class1": 0.4583333333333333,
+      "recall_class1": 0.8461538461538461,
+      "f1_class1": 0.5945945945945946,
+      "precision_class0": 0.9900497512437811,
+      "recall_class0": 0.9386792452830188,
+      "f1_class0": 0.9636803874092009,
+      "f1_macro": 0.7791374910018978,
+      "roc_auc_from_labels": 0.8924165457184325,
+      "roc_auc_from_probabilities": 0.9588171262699565,
+      "confusion_matrix": [
+        [
+          199,
+          13
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "support_class0": 212,
+      "support_class1": 13
+    },
+    "lr_coefficients_standardised": {
+      "fuel_price_usd_per_liter": 3.7633646854109175,
+      "electricity_price_usd_per_kwh": -2.6475794757388798,
+      "charging_stations": -0.21969765945784522,
+      "ev_subsidy_usd": -0.07377783435439701,
+      "gdp_per_capita": 0.3750459396730068,
+      "urban_population_percent": 0.7735757971361495,
+      "emission_regulation_score": 2.891185486858336
+    },
+    "rf_feature_importance": {
+      "fuel_price_usd_per_liter": 0.24147351205935277,
+      "electricity_price_usd_per_kwh": 0.02291372233408844,
+      "charging_stations": 0.1164945026503725,
+      "ev_subsidy_usd": 0.008703136703476853,
+      "gdp_per_capita": 0.16620639571565315,
+      "urban_population_percent": 0.08083650969404509,
+      "emission_regulation_score": 0.36337222084301124
+    }
+  },
+  "report_random_split": {
+    "description": "Notebook 1: random 70/30 split (random_state=42), no scaling, no class weights",
+    "train_rows": 840,
+    "test_rows": 360,
+    "train_positives": 16,
+    "test_positives": 6,
+    "logistic_regression": {
+      "accuracy": 0.9833333333333333,
+      "precision_class1": 0.0,
+      "recall_class1": 0.0,
+      "f1_class1": 0.0,
+      "precision_class0": 0.9833333333333333,
+      "recall_class0": 1.0,
+      "f1_class0": 0.9915966386554622,
+      "f1_macro": 0.4957983193277311,
+      "roc_auc_from_labels": 0.5,
+      "roc_auc_from_probabilities": 0.92984934086629,
+      "confusion_matrix": [
+        [
+          354,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "support_class0": 354,
+      "support_class1": 6
+    },
+    "random_forest": {
+      "accuracy": 0.9833333333333333,
+      "precision_class1": 0.5,
+      "recall_class1": 0.3333333333333333,
+      "f1_class1": 0.4,
+      "precision_class0": 0.9887640449438202,
+      "recall_class0": 0.9943502824858758,
+      "f1_class0": 0.9915492957746479,
+      "f1_macro": 0.6957746478873239,
+      "roc_auc_from_labels": 0.6638418079096046,
+      "roc_auc_from_probabilities": 0.9797551789077212,
+      "confusion_matrix": [
+        [
+          352,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "support_class0": 354,
+      "support_class1": 6
+    },
+    "rf_feature_importance": {
+      "fuel_price_usd_per_liter": 0.12685167537963152,
+      "electricity_price_usd_per_kwh": 0.11500824087783154,
+      "charging_stations": 0.1068694150299699,
+      "ev_subsidy_usd": 0.0571770558825672,
+      "gdp_per_capita": 0.19797077604005006,
+      "urban_population_percent": 0.06997524149319226,
+      "emission_regulation_score": 0.32614759529675763
+    }
+  }
+}
